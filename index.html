@@ -5454,17 +5454,27 @@ Set the variable to the ID of primary driver requiring its use. This is the asso
 </tr>
 </thead><tbody>
 <tr>
-<td>LEVEL</td>
+<td>(value)</td>
 <td>INT</td>
 <td>Percent from 0-100 of the current light level.</td>
 </tr>
 </tbody></table>
+
+<p>The level is sent as the notification&#39;s value, not as a named parameter in a table. The proxy reads the message data as a number and ignores parameters such as <code>LEVEL</code>.</p>
+
+<h3 id='light-v2-protocol-notifications-light_level-example'>Example</h3>
+
+<p><code>C4:SendToProxy(5001, &quot;LIGHT_LEVEL&quot;, 75, &quot;NOTIFY&quot;)</code></p>
+
+<p>A table such as <code>{LEVEL = 75}</code> isn&#39;t read by the proxy, and the level doesn&#39;t change.</p>
 
 <h3 id='light-v2-protocol-notifications-light_level-returns'>Returns</h3>
 
 <p><code>None</code></p>
 
 <h3 id='light-v2-protocol-notifications-light_level-usage-note'>Usage Note</h3>
+
+<p>LIGHT_LEVEL is being deprecated. New drivers should use <a href="https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-protocol-notifications-light_brightness_changed">LIGHT_BRIGHTNESS_CHANGED</a> and <a href="https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-protocol-notifications-light_brightness_changing">LIGHT_BRIGHTNESS_CHANGING</a>.</p>
 
 <p>As of Operating System 3.3.0, drivers should no longer send incremental notifies of light level every 20ms, 500ms, 1000ms, etc, as the lights brightness ramps. Sending excessive incremental level updates caused performance issues including:</p>
 
@@ -5476,7 +5486,7 @@ Set the variable to the ID of primary driver requiring its use. This is the asso
 <li>Excessive triggering and sometimes incorrect Composer programming being fired.</li>
 </ul>
 
-<p>See the <a href="https://snap-one.github.io/docs-driverworks-proxyprotocol/#light-v2-protocol-notifications-light_brightness_changing">LIGHT_BRIGHTNESS_CHANGING</a> notification for additional information.</p>
+<p>See the <a href="https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-protocol-notifications-light_brightness_changing">LIGHT_BRIGHTNESS_CHANGING</a> notification for additional information.</p>
 
 <h2 id='light-v2-protocol-notifications-max_on'>MAX_ON</h2>
 
