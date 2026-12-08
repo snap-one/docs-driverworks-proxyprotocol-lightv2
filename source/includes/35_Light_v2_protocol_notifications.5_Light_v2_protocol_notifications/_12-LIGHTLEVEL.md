@@ -11,7 +11,16 @@ Used to inform the proxy that the light level has changed.
 
 | Parameter | Type | Description                                    |
 | --------- | ---- | ---------------------------------------------- |
-| LEVEL     | INT  | Percent from 0-100 of the current light level. |
+| (value)   | INT  | Percent from 0-100 of the current light level. |
+
+The level is sent as the notification's value, not as a named parameter in a table. The proxy reads the message data as a number and ignores parameters such as `LEVEL`.
+
+
+### Example
+
+`C4:SendToProxy(5001, "LIGHT_LEVEL", 75, "NOTIFY")`
+
+A table such as `{LEVEL = 75}` isn't read by the proxy, and the level doesn't change.
 
 
 ### Returns
@@ -20,6 +29,8 @@ Used to inform the proxy that the light level has changed.
 
 
 ### Usage Note
+
+LIGHT\_LEVEL is being deprecated. New drivers should use [LIGHT\_BRIGHTNESS\_CHANGED][2] and [LIGHT\_BRIGHTNESS\_CHANGING][1].
 
 As of Operating System 3.3.0, drivers should no longer send incremental notifies of light level every 20ms, 500ms, 1000ms, etc, as the lights brightness ramps. Sending excessive incremental level updates caused performance issues including:
 
@@ -31,4 +42,5 @@ As of Operating System 3.3.0, drivers should no longer send incremental notifies
 
 See the [LIGHT\_BRIGHTNESS\_CHANGING][1] notification for additional information.
 
-[1]:	https://snap-one.github.io/docs-driverworks-proxyprotocol/#light-v2-protocol-notifications-light_brightness_changing
+[1]:	https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-protocol-notifications-light_brightness_changing
+[2]:	https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-protocol-notifications-light_brightness_changed
