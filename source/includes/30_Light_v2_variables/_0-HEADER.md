@@ -11,13 +11,28 @@ ID = 1001.  An integer indicating the current brightness for a dimmer. The value
 
 
 
+**Brightness Raw:**
+ID = 1101. Float. Read only. The current brightness as a raw value, in the range set by the driver's Min and Max brightness capabilities rather than 0-100. Exists on dimmers.
+
+
+
+**Brightness Target Percent:**
+ID = 1110. Float. Read only. The brightness the light is going to, as a percentage (0-100). Exists on dimmers.
+
+
+
+**Brightness Target Raw:**
+ID = 1111. Float. Read only. The brightness the light is going to, as a raw value in the range set by the driver's Min and Max brightness capabilities. Exists on dimmers.
+
+
+
 **Brightness Target Ramp Rate in Milliseconds:** 
-ID = 1120. Primarily for UI's who request brightness information during a ramp, as this will allow them to know how far through the ramp the light is. This is updated every 1000ms. This works for only drivers that have enabled the supports\_brightness\_target capability.
+ID = 1120. Integer. Read only, hidden. The duration of the current brightness ramp, in milliseconds. Primarily for UIs that request brightness information during a ramp, so that they know how far through the ramp the light is. Exists only for drivers that have enabled the [supports\_target](https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-capabilities-supports_target) capability.
 
 
 
 **Brightness Target Rate Remaining in Milliseconds:**
-ID = 1121. Primarily for UI's who request brightness information during a ramp, as this will allow them to know how far through the ramp the light is. This is updated every 1000ms. This works for only drivers that have enabled the supports\_brightness\_target capability.
+ID = 1121. Integer. Read only, hidden. The time remaining in the current brightness ramp, in milliseconds. Updated every 1000 ms. Primarily for UIs that request brightness information during a ramp. Exists only for drivers that have enabled the [supports\_target](https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-capabilities-supports_target) capability.
 
 
 
@@ -61,6 +76,27 @@ ID = 1010. An integer indicating the amount of time in milliseconds to stay at t
 
 
 
+**Color Variables**
+
+The following variables exist only for drivers that have enabled the [supports\_color](https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-capabilities-supports_color) or [supports\_color\_correlated\_temperature](https://snap-one.github.io/docs-driverworks-proxyprotocol-lightv2/#light-v2-capabilities-supports_color_correlated_temperature) capability. They are read only.
+
+| ID | Name | Type | Description |
+| --- | --- | --- | --- |
+| 1200 | Current Color Chromaticity | Color | The current color of the light. |
+| 1201 | Current Color Mode | Integer | Whether the current color is full color (0) or color temperature (1). |
+| 1202 | Current CCT | Integer | The current correlated color temperature, in Kelvin. |
+| 1203 | Current Color Hue | Float | Hidden. The current hue. For Navigator use only. |
+| 1204 | Current Color Saturation | Float | Hidden. The current saturation. For Navigator use only. |
+| 1210 | Target Color Chromaticity | Color | The color the light is going to. |
+| 1211 | Target Color Mode | Integer | Whether the target color is full color (0) or color temperature (1). |
+| 1212 | Target CCT | Integer | The correlated color temperature the light is going to, in Kelvin. |
+| 1213 | Target Color Hue | Float | Hidden. The target hue. For Navigator use only. |
+| 1214 | Target Color Saturation | Float | Hidden. The target saturation. For Navigator use only. |
+| 1220 | Color Target Ramp Rate in Milliseconds | Integer | Hidden. The duration of the current color ramp, in milliseconds. For UI use. |
+| 1221 | Color Target Rate Remaining in Milliseconds | Integer | Hidden. The time remaining in the current color ramp, in milliseconds. Updated every 1000 ms. For UI use. |
+
+
+
 **Color Presets**
 ID=1300. An XML string containing all of the Color Presets that are configured in the system. For UI use only.
 
@@ -81,6 +117,21 @@ ID=1301. An XML string containing all of the presets that are currently active. 
 ```
 
 In the example to the right, the origin value indicates if the preset came from a device (1), or the color agent (2).
+
+
+
+**Brightness Presets**
+ID=1310. Read only, hidden. An XML string containing all of the brightness presets for this light. For UI use only.
+
+
+
+**Brightness Active Presets**
+ID=1311. Read only, hidden. An XML string containing the brightness presets that are currently active, in the same `<active_presets>` format as Color Active Presets. For UI use only.
+
+
+
+**Brightness Preset Level**
+ID=1320. Read only, hidden. Updated when the level of a brightness preset changes. Used by system components such as the Advanced Lighting Scenes agent. For system use only.
 
 
 
